@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Resultados - RAR Coordenação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3, .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        .tab-active {
+            border-bottom: 3px solid #fbbf24;
+            color: #fbbf24;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stat-card {
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+        /* Custom scrollbar para a navegação */
+        .nav-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+        .nav-scroll::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Cabeçalho -->
+    <header class="bg-[#003366] text-white sticky top-0 z-50 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-3 pr-4">
+                    <i class="fa-solid fa-chart-line text-yellow-400 text-2xl"></i>
+                    <span class="font-poppins font-bold text-lg tracking-tight uppercase whitespace-nowrap">Resultados</span>
+                </div>
+                <nav class="flex space-x-2 md:space-x-6 h-full items-center text-xs font-semibold uppercase tracking-wider overflow-x-auto nav-scroll whitespace-nowrap">
+                    <button onclick="showSection('kcm')" class="nav-btn tab-active px-2 py-7 transition-all" id="btn-kcm">KCM</button>
+                    <button onclick="showSection('silvio')" class="nav-btn px-2 py-7 transition-all" id="btn-silvio">Silvio</button>
+                    <button onclick="showSection('lqt')" class="nav-btn px-2 py-7 transition-all" id="btn-lqt">LQT</button>
+                    <button onclick="showSection('marina')" class="nav-btn px-2 py-7 transition-all" id="btn-marina">Marina</button>
+                    <button onclick="showSection('anderson')" class="nav-btn px-2 py-7 transition-all" id="btn-anderson">Anderson</button>
+                    <button onclick="showSection('iana')" class="nav-btn px-2 py-7 transition-all" id="btn-iana">Iana (Técnica)</button>
+                    <button onclick="showSection('cylsse')" class="nav-btn px-2 py-7 transition-all" id="btn-cylsse">Cylsse</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <!-- SECÇÃO: KCM -->
+        <section id="kcm" class="content-section active">
+            <div class="bg-[#004080] text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold mb-2">Coordenação KCM</h2>
+                    <p class="text-blue-100 flex items-center gap-2"><i class="fa-solid fa-users"></i> Relatório de Clientes e Metas</p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+                
+                <!-- Nubank -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-purple-600">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-800 uppercase">Nubank</h3>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100"><p class="text-[10px] text-gray-500 uppercase font-bold">Receita Bruta</p><p class="text-lg font-bold">R$ 1.533,103</p></div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100"><p class="text-[10px] text-gray-500 uppercase font-bold">Receita Líquida</p><p class="text-lg font-bold">R$ 1303.137,55</p></div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100"><p class="text-[10px] text-gray-500 uppercase font-bold">Custo</p><p class="text-lg font-bold">R$ 315.103,81</p></div>
+                        <div class="bg-green-50 p-4 rounded-xl border border-green-200"><p class="text-[10px] text-green-700 uppercase font-bold">Resultado Final (Positivo)</p><p class="text-xl font-bold text-green-700">R$ 988.033,74</p></div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200"><p class="text-[10px] text-blue-700 uppercase font-bold">Margem de Lucro</p><p class="text-xl font-bold text-blue-700">76%</p></div>
+                    </div>
+
+                    <div class="mb-4 p-3 bg-gray-50 rounded-lg border-l-4 border-gray-400">
+                        <strong>Prejuízos processuais:</strong> SEM PREJUÍZOS
+                    </div>
+
+                    <h4 class="font-bold text-gray-700 mb-3 border-b pb-2">Metas Clientes</h4>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="border rounded-lg p-4">
+                            <h5 class="font-bold text-sm bg-gray-200 inline-block px-2 py-1 rounded mb-2">NORDESTE</h5>
+                            <ul class="text-sm space-y-1">
+                                <li><strong>ÊXITO:</strong> 51% ↓</li>
+                                <li><strong>TKM:</strong> R$ 2107,00 ↓</li>
+                                <li><strong>ACORDO:</strong> 0,7% / ↓</li>
+                                <li class="pt-2 text-blue-600 font-bold">OPERACIONAL - 2º LUGAR</li>
+                                <li class="text-green-600 font-bold">ENCERRAMENTO - 26,1% ↑</li>
+                            </ul>
+                        </div>
+                        <div class="border rounded-lg p-4">
+                            <h5 class="font-bold text-sm bg-gray-200 inline-block px-2 py-1 rounded mb-2">NORTE (Performance)</h5>
+                            <ul class="text-sm space-y-1">
+                                <li><strong>ÊXITO:</strong> 70,1% ↓</li>
+                                <li><strong>TKM:</strong> R$ 1494,00 ↓</li>
+                                <li><strong>ACORDO:</strong> 0% / ↓</li>
+                                <li class="pt-2 text-blue-600 font-bold">OPERACIONAL - 3º LUGAR</li>
+                                <li class="text-green-600 font-bold">ENCERRAMENTO - 31,9% ↑</li>
+                            </ul>
+                        </div>
+                        <div class="border rounded-lg p-4">
+                            <h5 class="font-bold text-sm bg-gray-200 inline-block px-2 py-1 rounded mb-2">SUDESTE (Performance)</h5>
+                            <ul class="text-sm space-y-1">
+                                <li><strong>ÊXITO:</strong> 67,4% ↓</li>
+                                <li><strong>TKM:</strong> R$ 1070,00 ↓</li>
+                                <li><strong>ACORDO:</strong> 1,2% / ↓</li>
+                                <li class="pt-2 text-blue-600 font-bold">OPERACIONAL - 3º LUGAR</li>
+                                <li class="text-green-600 font-bold">ENCERRAMENTO - 23,4% ↑</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mercado Livre -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-yellow-400">
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-600 uppercase">Mercado</h3>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100"><p class="text-[10px] text-gray-500 uppercase font-bold">Receita Bruta</p><p class="text-lg font-bold">R$ 498.776,00</p></div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100"><p class="text-[10px] text-gray-500 uppercase font-bold">Receita Líquida</p><p class="text-lg font-bold">R$ 423.959,60</p></div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100"><p class="text-[10px] text-gray-500 uppercase font-bold">Custo</p><p class="text-lg font-bold">R$ 268.992,45</p></div>
+                        <div class="bg-green-50 p-4 rounded-xl border border-green-200"><p class="text-[10px] text-green-700 uppercase font-bold">Resultado Final (Positivo)</p><p class="text-xl font-bold text-green-700">R$ 154.967,15</p></div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200"><p class="text-[10px] text-blue-700 uppercase font-bold">Margem de Lucro</p><p class="text-xl font-bold text-blue-700">37%</p></div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-red-50 rounded-lg border-l-4 border-red-500">
+                        <h4 class="font-bold text-red-800 mb-2">Prejuízos processuais:</h4>
+                        <ul class="text-sm text-red-900 space-y-2">
+                            <li><strong>Prejuizos - Cadastro:</strong> 2, não abertura de prazo na pasta</li>
+                            <li><strong>CJ:</strong> 1 caso – guia gerada incorretamente.</li>
+                            <li><strong>ADV interno:</strong>
+                                <ul class="pl-4 mt-1 list-disc">
+                                    <li>1 caso – KMS (Karine) não fez o parecer no prazo.</li>
+                                    <li>1 caso – Loss (Luanny) recurso protocolado intempestivamente, considerando que foi utilizado prazo de apelação, quando o correto seria Recurso Inominado.</li>
+                                    <li>1 caso – Pams (Pamela) – saiu do card e perdemos o prazo.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <h4 class="font-bold text-gray-700 mb-3 border-b pb-2">Metas Clientes</h4>
+                    <p class="font-bold text-lg text-gray-800 mb-4">ÊXITO GERAL - 68,06 %</p>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                        <div class="border rounded-lg p-4">
+                            <h5 class="font-bold text-sm bg-gray-200 inline-block px-2 py-1 rounded mb-2">SUDESTE (2º lugar geral)</h5>
+                            <ul class="text-sm space-y-1 mb-2"><li>ÊXITO GERAL: 73%</li><li>JEC: 74,1%</li><li>VC: 69,57%</li></ul>
+                            <div class="text-xs bg-gray-50 p-2 rounded"><strong>TKM:</strong> JEC - R$ 1.400 | VC - R$ 344,00</div>
+                        </div>
+                        <div class="border rounded-lg p-4">
+                            <h5 class="font-bold text-sm bg-gray-200 inline-block px-2 py-1 rounded mb-2">NORTE (1º lugar)</h5>
+                            <ul class="text-sm space-y-1 mb-2"><li>ÊXITO GERAL: 82%</li><li>JEC: 79,49%</li><li>VC: 90,91%</li></ul>
+                            <div class="text-xs bg-gray-50 p-2 rounded"><strong>TKM:</strong> JEC - R$ 134,00 | VC - R$ 28,00</div>
+                        </div>
+                        <div class="border rounded-lg p-4">
+                            <h5 class="font-bold text-sm bg-gray-200 inline-block px-2 py-1 rounded mb-2">NORDESTE (2º lugar)</h5>
+                            <ul class="text-sm space-y-1 mb-2"><li>ÊXITO GERAL: 61,33%</li><li>JEC: 60,92%</li><li>VC: 63,83%</li></ul>
+                            <div class="text-xs bg-gray-50 p-2 rounded"><strong>TKM:</strong> JEC - R$ 1000 | VC - R$ 101</div>
+                        </div>
+                        <div class="border rounded-lg p-4">
+                            <h5 class="font-bold text-sm bg-gray-200 inline-block px-2 py-1 rounded mb-2">CENTRO-OESTE (2º lugar)</h5>
+                            <ul class="text-sm space-y-1 mb-2"><li>ÊXITO GERAL: 67,42%</li><li>JEC: 72%</li><li>VC: 61,54%</li></ul>
+                            <div class="text-xs bg-gray-50 p-2 rounded"><strong>TKM:</strong> JEC - R$ 152,00 | VC - R$ 82,00</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <div class="bg-blue-50 p-3 rounded border border-blue-200"><strong>ENCERRADOS GERAL:</strong> 767</div>
+                        <div class="bg-blue-50 p-3 rounded border border-blue-200">
+                            <strong>ACUMULADO JAN/FEV:</strong> ÊXITO - 48,19% <br>
+                            <span class="text-xs font-bold text-blue-800">3 LUGAR GERAL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Mova -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-red-500">
+                        <h3 class="font-bold text-lg mb-2 uppercase">Mova</h3>
+                        <p class="text-xs text-gray-500 italic mb-4">(fatura paga em março)</p>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 19.889,16</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-red-600"><span>Resultado Final:</span> <strong>R$ 19.889,16 (NEGATIVO)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>0</strong></li>
+                        </ul>
+                        <p class="text-xs text-gray-500">Prejuízos processuais: [Vazio]</p>
+                    </div>
+
+                    <!-- Ortobom -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-red-500">
+                        <h3 class="font-bold text-lg mb-4 uppercase">Ortobom</h3>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1"><span>Receita Bruta:</span> <strong>R$ 9225,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Receita Líquida:</span> <strong>R$ 7841,25</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 13039,13</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-red-600"><span>Resultado Final:</span> <strong>R$ 5.197,88 (NEGATIVO)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>66%</strong></li>
+                        </ul>
+                        <div class="text-xs p-2 bg-red-50 rounded text-red-800 mb-2">
+                            <strong>Prejuízos processuais:</strong> 1 caso - Demora na solicitação de pagamento - Multa 10%
+                        </div>
+                        <p class="text-xs text-gray-500">Metas: Não tem meta</p>
+                    </div>
+
+                    <!-- 3 Corações -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-red-500">
+                        <h3 class="font-bold text-lg mb-2 uppercase">3 Corações</h3>
+                        <p class="text-xs text-gray-500 italic mb-4">(fatura paga em março)</p>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 11629,03</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-red-600"><span>Resultado Final:</span> <strong>R$ 11629,03 (NEGATIVO)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>0</strong></li>
+                        </ul>
+                        <div class="text-xs p-2 bg-green-50 rounded text-green-800 mb-2">
+                            <strong>Prejuízos processuais:</strong> sem prejuízos
+                        </div>
+                        <p class="text-xs text-gray-500">Metas: Não tem meta</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO: SILVIO -->
+        <section id="silvio" class="content-section">
+            <div class="bg-[#1e293b] text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold mb-2">Coordenação Silvio</h2>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+                <!-- Bradesco -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-red-600">
+                    <h3 class="text-2xl font-bold mb-4 text-red-700 uppercase">Bradesco</h3>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100"><p class="text-[10px] text-gray-500 uppercase font-bold">Receita Bruta</p><p class="text-lg font-bold">R$ 186.250,00</p></div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100"><p class="text-[10px] text-gray-500 uppercase font-bold">Receita Líquida</p><p class="text-lg font-bold">R$ 158.312,50</p></div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100"><p class="text-[10px] text-gray-500 uppercase font-bold">Custo</p><p class="text-lg font-bold">R$ 118.660,77</p></div>
+                        <div class="bg-green-50 p-4 rounded-xl border border-green-200"><p class="text-[10px] text-green-700 uppercase font-bold">Resultado Final (Positivo)</p><p class="text-xl font-bold text-green-700">R$ 39.651,73</p></div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200"><p class="text-[10px] text-blue-700 uppercase font-bold">Margem de Lucro</p><p class="text-xl font-bold text-blue-700">25%</p></div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <div class="mb-4 p-3 bg-green-50 rounded-lg border-l-4 border-green-500">
+                                <strong>Prejuízos processuais:</strong> zero
+                            </div>
+                            <div class="mb-4 p-4 border rounded-lg">
+                                <h4 class="font-bold text-gray-700 mb-2">Metas clientes:</h4>
+                                <ul class="text-sm space-y-1 list-disc pl-5">
+                                    <li>encerramento: atingido;</li>
+                                    <li>acordo: atingido;</li>
+                                    <li>sem ônus: atingido;</li>
+                                    <li>TML: atingido.</li>
+                                </ul>
+                            </div>
+                            <p class="text-sm"><strong>Turnover:</strong> 1 advogado (MGBS)</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 border rounded-lg">
+                            <h4 class="font-bold text-gray-700 mb-2">Impulsionadores de resultados:</h4>
+                            <ul class="text-sm space-y-2 list-disc pl-5 text-gray-600">
+                                <li>Estimular encerramentos (especialmente acordo e sem ônus)</li>
+                                <li>Despachos em comarcas estratégicas</li>
+                                <li>Reforço de mérito nos casos contestados pelo antigo escritório</li>
+                                <li>Treinamento técnico do time de acordos (ferramentas para negociação)</li>
+                                <li>Atingimento controlado de metas</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Tabelas -->
+                    <div class="grid md:grid-cols-2 gap-8 mt-8">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 border-b pb-2"><i class="fa-solid fa-ranking-star mr-2 text-yellow-500"></i> RANKING</h4>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full text-sm text-left border text-gray-600">
+                                    <thead class="bg-gray-100 text-gray-800 font-bold uppercase text-xs">
+                                        <tr><th class="px-4 py-2 border-b">Mês</th><th class="px-4 py-2 border-b">ENCERRAMENTO</th><th class="px-4 py-2 border-b">ACORDO</th><th class="px-4 py-2 border-b">SEM ÔNUS</th><th class="px-4 py-2 border-b">TML</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <tr><td class="px-4 py-2 font-semibold">out/25</td><td class="px-4 py-2">193,3%</td><td class="px-4 py-2">300,0%</td><td class="px-4 py-2">187,9%</td><td class="px-4 py-2">-</td></tr>
+                                        <tr><td class="px-4 py-2 font-semibold">nov/25</td><td class="px-4 py-2">102,0%</td><td class="px-4 py-2">-</td><td class="px-4 py-2">173,5%</td><td class="px-4 py-2">-</td></tr>
+                                        <tr><td class="px-4 py-2 font-semibold">dez/25</td><td class="px-4 py-2">51,0%</td><td class="px-4 py-2">-</td><td class="px-4 py-2">163,9%</td><td class="px-4 py-2">-</td></tr>
+                                        <tr><td class="px-4 py-2 font-semibold">jan/26</td><td class="px-4 py-2">147,3%</td><td class="px-4 py-2">-</td><td class="px-4 py-2">98,1%</td><td class="px-4 py-2">140,2%</td></tr>
+                                        <tr class="bg-yellow-50"><td class="px-4 py-2 font-semibold">fev/26</td><td class="px-4 py-2">101,0%</td><td class="px-4 py-2">100,0%</td><td class="px-4 py-2">101,0%</td><td class="px-4 py-2">105,0%</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 border-b pb-2"><i class="fa-solid fa-flag-checkered mr-2 text-green-500"></i> ENCERRAMENTO</h4>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full text-sm text-left border text-gray-600">
+                                    <thead class="bg-gray-100 text-gray-800 font-bold uppercase text-xs">
+                                        <tr><th class="px-4 py-2 border-b">Mês</th><th class="px-4 py-2 border-b">META</th><th class="px-4 py-2 border-b">ATINGIMENTO</th><th class="px-4 py-2 border-b">PERCENTUAL</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <tr><td class="px-4 py-2 font-semibold">out/25</td><td class="px-4 py-2">75</td><td class="px-4 py-2">140</td><td class="px-4 py-2">193,3%</td></tr>
+                                        <tr><td class="px-4 py-2 font-semibold">nov/25</td><td class="px-4 py-2">159</td><td class="px-4 py-2">162</td><td class="px-4 py-2">102,0%</td></tr>
+                                        <tr><td class="px-4 py-2 font-semibold">dez/25</td><td class="px-4 py-2">239</td><td class="px-4 py-2">122</td><td class="px-4 py-2 text-red-500">51,0%</td></tr>
+                                        <tr><td class="px-4 py-2 font-semibold">jan/26</td><td class="px-4 py-2">186</td><td class="px-4 py-2">274</td><td class="px-4 py-2 font-bold text-green-600">147,3%</td></tr>
+                                        <tr class="bg-yellow-50"><td class="px-4 py-2 font-semibold">fev/26</td><td class="px-4 py-2">210</td><td class="px-4 py-2">214</td><td class="px-4 py-2">101,0%</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <h4 class="font-bold text-gray-800 mb-3 border-b pb-2"><i class="fa-solid fa-money-bill-trend-up mr-2 text-blue-500"></i> FATURAMENTO</h4>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full text-sm text-left border text-gray-600">
+                                    <thead class="bg-gray-100 text-gray-800 font-bold uppercase text-xs">
+                                        <tr><th class="px-4 py-2 border-b">Mês</th><th class="px-4 py-2 border-b">Entrada</th><th class="px-4 py-2 border-b">Saída</th><th class="px-4 py-2 border-b text-right">Total</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <tr><td class="px-4 py-2 font-semibold">out/25</td><td class="px-4 py-2">R$ 24.400,00</td><td class="px-4 py-2">R$ 70.400,00</td><td class="px-4 py-2 text-right font-bold">R$ 94.800,00</td></tr>
+                                        <tr><td class="px-4 py-2 font-semibold">nov/25</td><td class="px-4 py-2">R$ 29.700,00</td><td class="px-4 py-2">R$ 69.750,00</td><td class="px-4 py-2 text-right font-bold">R$ 99.450,00</td></tr>
+                                        <tr><td class="px-4 py-2 font-semibold">dez/25</td><td class="px-4 py-2">R$ 39.900,00</td><td class="px-4 py-2">R$ 48.100,00</td><td class="px-4 py-2 text-right font-bold">R$ 88.000,00</td></tr>
+                                        <tr><td class="px-4 py-2 font-semibold">jan/26</td><td class="px-4 py-2">R$ 49.600,00</td><td class="px-4 py-2">R$ 68.500,00</td><td class="px-4 py-2 text-right font-bold">R$ 118.100,00</td></tr>
+                                        <tr class="bg-blue-50 text-blue-900"><td class="px-4 py-2 font-semibold">fev/26</td><td class="px-4 py-2">R$ 47.700,00</td><td class="px-4 py-2">R$ 138.550,00</td><td class="px-4 py-2 text-right font-bold text-lg">R$ 186.250,00</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO: LQT -->
+        <section id="lqt" class="content-section">
+            <div class="bg-[#0f172a] text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold mb-2">Coordenação LQT</h2>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- JLR -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-emerald-500">
+                        <h3 class="font-bold text-lg mb-4 uppercase text-emerald-800">JLR</h3>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1"><span>Receita Bruta:</span> <strong>R$ 27260</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Receita Líquida:</span> <strong>R$ 23.171,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 16.054,86</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-green-600"><span>Resultado Final:</span> <strong>R$ 7.442,15 (Positivo)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>32,12%</strong></li>
+                        </ul>
+                        <div class="text-xs space-y-1 text-gray-600">
+                            <p><strong>Prejuízos processuais:</strong> R$ 377,18</p>
+                            <p><strong>Metas clientes:</strong> Apenas internas - 2 acordos</p>
+                        </div>
+                    </div>
+
+                    <!-- Via1 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-emerald-500">
+                        <h3 class="font-bold text-lg mb-4 uppercase text-emerald-800">Via1</h3>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1"><span>Receita Bruta:</span> <strong>R$ 24.300,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Receita Líquida:</span> <strong>R$ 20.655,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 18.634,57</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-green-600"><span>Resultado Final:</span> <strong>R$ 3.609,95 (Positivo)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>17,48%</strong></li>
+                        </ul>
+                        <div class="text-xs space-y-1 text-gray-600">
+                            <p><strong>Prejuízos processuais:</strong> R$ 0</p>
+                            <p><strong>Metas clientes:</strong> Não há</p>
+                        </div>
+                    </div>
+
+                    <!-- JRCA -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-emerald-500">
+                        <h3 class="font-bold text-lg mb-4 uppercase text-emerald-800">JRCA</h3>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1"><span>Receita Bruta:</span> <strong>R$ 5.000,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Receita Líquida:</span> <strong>R$ 4.250,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 1.799,42</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-green-600"><span>Resultado Final:</span> <strong>R$ 2.596,37 (Positivo)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>61,09%</strong></li>
+                        </ul>
+                        <div class="text-xs space-y-1 text-gray-600">
+                            <p><strong>Prejuízos processuais:</strong> R$ 0</p>
+                            <p><strong>Metas clientes:</strong> Não há</p>
+                        </div>
+                    </div>
+
+                    <!-- TECAR -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-emerald-500">
+                        <h3 class="font-bold text-lg mb-4 uppercase text-emerald-800">TECAR</h3>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1"><span>Receita Bruta:</span> <strong>R$ 2.500,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Receita Líquida:</span> <strong>R$ 2.125,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 1.322,61</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-green-600"><span>Resultado Final:</span> <strong>R$ 948,18 (Positivo)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>44,62%</strong></li>
+                        </ul>
+                        <div class="text-xs space-y-1 text-gray-600">
+                            <p><strong>Prejuízos processuais:</strong> R$ 0</p>
+                            <p><strong>Metas clientes:</strong> Não há</p>
+                        </div>
+                    </div>
+
+                    <!-- Solfácil (Passivo) -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-red-500">
+                        <h3 class="font-bold text-lg mb-4 uppercase text-red-800">Solfácil (Passivo)</h3>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1 text-gray-400"><span>Receita Bruta:</span> <span>N/A</span></li>
+                            <li class="flex justify-between border-b pb-1 text-gray-400"><span>Receita Líquida:</span> <span>N/A</span></li>
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 2.423,74</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-red-600"><span>Resultado Final:</span> <strong>2.423,74 (Negativo)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>100%</strong></li>
+                        </ul>
+                        <div class="text-xs space-y-1 text-gray-600">
+                            <p><strong>Prejuízos processuais:</strong> R$ 0</p>
+                            <p><strong>Metas clientes:</strong> Não há</p>
+                        </div>
+                    </div>
+
+                    <!-- Solfácil Simulação -->
+                    <div class="bg-slate-50 p-6 rounded-2xl shadow-sm border border-slate-300 border-t-4 border-t-blue-400 border-dashed">
+                        <h3 class="font-bold text-lg mb-4 uppercase text-blue-800">Solfácil (Passivo) <span class="text-xs bg-blue-200 text-blue-800 px-2 py-1 rounded ml-2">~SIMULAÇÃO</span></h3>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b border-slate-200 pb-1"><span>Receita Bruta:</span> <strong>7.500,00</strong></li>
+                            <li class="flex justify-between border-b border-slate-200 pb-1"><span>Receita Líquida:</span> <strong>6.375,00</strong></li>
+                            <li class="flex justify-between border-b border-slate-200 pb-1"><span>Custo:</span> <strong>R$ 2.423,74</strong></li>
+                            <li class="flex justify-between border-b border-slate-200 pb-1 text-green-600"><span>Resultado Final:</span> <strong>R$ 3.951,26 (Positivo)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>%62,98</strong></li>
+                        </ul>
+                        <div class="text-xs space-y-1 text-gray-500">
+                            <p><strong>Prejuízos processuais:</strong> R$ 0</p>
+                            <p><strong>Metas clientes:</strong> Não há</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO: MARINA -->
+        <section id="marina" class="content-section">
+            <div class="bg-[#4c0519] text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold mb-2">Coordenação Marina</h2>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- BUSER -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-green-500">
+                        <h3 class="font-bold text-lg mb-4 uppercase">Buser</h3>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1"><span>Receita Bruta:</span> <strong>R$ 12.380,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Receita Líquida:</span> <strong>R$ 10.523,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 9.188,80</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-green-600"><span>Resultado Final:</span> <strong>R$ 1.334,20 (POSITIVO)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>12,68%</strong></li>
+                        </ul>
+                        <div class="text-xs text-gray-600"><p><strong>Prejuízos processuais:</strong> Nenhum.</p><p><strong>Metas cliente:</strong> Não há.</p></div>
+                    </div>
+
+                    <!-- JUNTOS -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-green-500">
+                        <h3 class="font-bold text-lg mb-4 uppercase">Juntos</h3>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1"><span>Receita Bruta:</span> <strong>R$ 7.800,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Receita Líquida:</span> <strong>R$ 6.630,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 5.932,05</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-green-600"><span>Resultado Final:</span> <strong>R$ 697,95 (POSITIVO)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>10,53%</strong></li>
+                        </ul>
+                        <div class="text-xs text-gray-600"><p><strong>Prejuízos processuais:</strong> Nenhum.</p><p><strong>Metas cliente:</strong> Não há.</p></div>
+                    </div>
+
+                    <!-- OMIO -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-red-500">
+                        <h3 class="font-bold text-lg mb-4 uppercase">Omio</h3>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1"><span>Receita Bruta:</span> <strong>R$ 3.600,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Receita Líquida:</span> <strong>R$ 3.060,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 5.215,66</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-red-600"><span>Resultado Final:</span> <strong>- R$ 2.155,66 (NEGATIVO)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>- 70,45%</strong></li>
+                        </ul>
+                        <div class="text-xs text-gray-600"><p><strong>Prejuízos processuais:</strong> Nenhum.</p><p><strong>Metas cliente:</strong> Não há.</p></div>
+                    </div>
+
+                    <!-- TOTVS -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-green-500">
+                        <h3 class="font-bold text-lg mb-4 uppercase">Totvs</h3>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1"><span>Receita Bruta:</span> <strong>R$ 8.670,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Receita Líquida:</span> <strong>R$ 7.369,50</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 7.078,47</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-green-600"><span>Resultado Final:</span> <strong>R$ 291,03 (POSITIVO)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>3,95%</strong></li>
+                        </ul>
+                        <div class="text-xs text-red-700 bg-red-50 p-2 rounded mb-1"><strong>Prejuízos processuais:</strong> R$ 3.886,18</div>
+                        <div class="text-xs text-gray-600"><p><strong>Metas cliente:</strong> Não há.</p></div>
+                    </div>
+
+                    <!-- PRINCIPIA -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-red-500">
+                        <h3 class="font-bold text-lg mb-4 uppercase">Principia</h3>
+                        <ul class="text-sm space-y-2 mb-4">
+                            <li class="flex justify-between border-b pb-1"><span>Receita Bruta:</span> <strong>R$ 600,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Receita Líquida:</span> <strong>R$ 510,00</strong></li>
+                            <li class="flex justify-between border-b pb-1"><span>Custo:</span> <strong>R$ 1.128,52</strong></li>
+                            <li class="flex justify-between border-b pb-1 text-red-600"><span>Resultado Final:</span> <strong>- R$ 618,52 (NEGATIVO)</strong></li>
+                            <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>- 121,28%</strong></li>
+                        </ul>
+                        <div class="text-xs text-gray-600"><p><strong>Prejuízos processuais:</strong> Nenhum.</p><p><strong>Metas cliente:</strong> Não há.</p></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO: ANDERSON -->
+        <section id="anderson" class="content-section">
+            <div class="bg-[#166534] text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold mb-2">Coordenação Anderson</h2>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- BNB -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-blue-600">
+                        <h3 class="text-2xl font-bold mb-4 text-blue-800 uppercase">BNB</h3>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="bg-gray-50 p-3 rounded-lg"><p class="text-[10px] text-gray-500 uppercase">Receita Bruta</p><p class="font-bold">R$ 39.511,94</p></div>
+                            <div class="bg-gray-50 p-3 rounded-lg"><p class="text-[10px] text-gray-500 uppercase">Receita Líquida</p><p class="font-bold">R$ 33.585,15</p></div>
+                            <div class="col-span-2 bg-gray-50 p-3 rounded-lg flex justify-between items-center">
+                                <div><p class="text-[10px] text-gray-500 uppercase">Custo</p><p class="font-bold">R$ 16.706,16</p></div>
+                                <span class="text-xs text-gray-400 italic">(rateado por processos – 87,54%)</span>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg"><p class="text-[10px] text-green-700 uppercase">Resultado Final</p><p class="font-bold text-green-700">R$ 16.878,99 (POSITIVO)</p></div>
+                            <div class="bg-blue-50 p-3 rounded-lg"><p class="text-[10px] text-blue-700 uppercase">Margem de Lucro</p><p class="font-bold text-blue-700">50,25%</p></div>
+                        </div>
+                        <div class="text-sm text-gray-600 border-t pt-3">
+                            <p><strong>Prejuízos processuais:</strong> Não houve</p>
+                            <p><strong>Metas clientes:</strong> Não temos</p>
+                        </div>
+                    </div>
+
+                    <!-- TOTVS -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-slate-600">
+                        <h3 class="text-2xl font-bold mb-4 text-slate-800 uppercase">Totvs</h3>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="bg-gray-50 p-3 rounded-lg"><p class="text-[10px] text-gray-500 uppercase">Receita Bruta</p><p class="font-bold">R$ 22.225,00</p></div>
+                            <div class="bg-gray-50 p-3 rounded-lg"><p class="text-[10px] text-gray-500 uppercase">Receita Líquida</p><p class="font-bold">R$ 18.891,25</p></div>
+                            <div class="col-span-2 bg-gray-50 p-3 rounded-lg flex justify-between items-center">
+                                <div><p class="text-[10px] text-gray-500 uppercase">Custo</p><p class="font-bold">R$ 2.373,29</p></div>
+                                <span class="text-xs text-gray-400 italic">(rateado por processos – 12,46%)</span>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg"><p class="text-[10px] text-green-700 uppercase">Resultado Final</p><p class="font-bold text-green-700">R$ 16.517,96 (POSITIVO)</p></div>
+                            <div class="bg-blue-50 p-3 rounded-lg"><p class="text-[10px] text-blue-700 uppercase">Margem de Lucro</p><p class="font-bold text-blue-700">87,43%</p></div>
+                        </div>
+                        <div class="text-sm text-gray-600 border-t pt-3">
+                            <p><strong>Prejuízos processuais:</strong> Não temos</p>
+                            <p><strong>Metas clientes:</strong> Não temos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border border-blue-200 p-6 rounded-xl text-sm text-blue-900 leading-relaxed shadow-sm">
+                    <i class="fa-solid fa-circle-info mr-2"></i>
+                    Os custos foram rateados proporcionalmente à quantidade de processos ativos por cliente, considerando equipe compartilhada e estrutura única da operação, sendo <strong>BNB responsável por 87,54% da base (4.614 processos)</strong> e <strong>TOTVS por 12,46% (657 processos)</strong>.
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO: IANA -->
+        <section id="iana" class="content-section">
+            <div class="bg-[#4c1d95] text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold mb-2">Coordenação Iana <span class="text-xl font-normal opacity-80">(Técnica)</span></h2>
+                </div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto px-4 py-12">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="p-8">
+                        <div class="mb-8">
+                            <h3 class="text-xl font-bold text-purple-900 border-b-2 border-purple-100 pb-2 mb-4 flex items-center gap-2"><i class="fa-solid fa-scale-balanced text-purple-500"></i> Gestão de Teses e Qualidade</h3>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-center gap-3"><span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-bold">15</span> Revisão de peças processuais estratégicas e recursos de alta complexidade</li>
+                                <li class="flex items-center gap-3"><span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-bold">90</span> JA</li>
+                                <li class="pl-14 text-sm text-gray-500 italic">Feedback estruturado e controle de qualidade amostral</li>
+                                <li class="flex items-center gap-3"><span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-bold">03</span> Criação de novas teses e tópicos estratégicos</li>
+                            </ul>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-blue-50 p-6 rounded-xl text-center border border-blue-100">
+                                <i class="fa-solid fa-gavel text-3xl text-blue-500 mb-3"></i>
+                                <h4 class="font-bold text-gray-600 uppercase text-sm mb-1">Despachos</h4>
+                                <p class="text-4xl font-black text-blue-900">12</p>
+                            </div>
+                            
+                            <div class="bg-amber-50 p-6 rounded-xl text-center border border-amber-100">
+                                <i class="fa-solid fa-chess-knight text-3xl text-amber-500 mb-3"></i>
+                                <h4 class="font-bold text-gray-600 uppercase text-sm mb-1">Atuação Consultiva</h4>
+                                <p class="text-sm text-amber-800 font-semibold mb-1">Estratégia jurídica</p>
+                                <p class="text-4xl font-black text-amber-900">18</p>
+                            </div>
+
+                            <div class="bg-emerald-50 p-6 rounded-xl text-center border border-emerald-100">
+                                <i class="fa-solid fa-file-contract text-3xl text-emerald-500 mb-3"></i>
+                                <h4 class="font-bold text-gray-600 uppercase text-sm mb-1">Relatórios</h4>
+                                <p class="text-4xl font-black text-emerald-900">05</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO: CYLSSE -->
+        <section id="cylsse" class="content-section">
+            <div class="bg-[#701a75] text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold mb-2">Coordenação Cylsse</h2>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Serasa -->
+                    <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
+                        <div class="bg-gray-100 p-4 border-b font-bold text-lg flex justify-between items-center text-gray-800">
+                            SERASA
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                                <p class="text-xs text-red-800 uppercase font-bold mb-1">Realizado</p>
+                                <ul class="text-sm space-y-1 text-gray-700">
+                                    <li class="flex justify-between border-b border-red-100 pb-1"><span>Custo:</span> <strong>R$ 139.731,92</strong></li>
+                                    <li class="flex justify-between pb-1 text-red-600 font-bold"><span>Resultado Final:</span> <span>NEGATIVO</span></li>
+                                </ul>
+                                <div class="mt-3 text-xs bg-red-100 text-red-800 p-2 rounded"><strong>Prejuízos processuais:</strong> -R$ 8.645,26</div>
+                                <p class="text-xs text-gray-500 mt-2">Metas clientes: Não se aplica.</p>
+                            </div>
+                            
+                            <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 border-dashed">
+                                <p class="text-xs text-blue-800 uppercase font-bold mb-2"><i class="fa-solid fa-arrow-trend-up"></i> PROJEÇÃO</p>
+                                <ul class="text-sm space-y-1 text-gray-700">
+                                    <li class="flex justify-between border-b border-blue-100 pb-1"><span>Receita Bruta:</span> <strong>R$ 256.917,82</strong></li>
+                                    <li class="flex justify-between border-b border-blue-100 pb-1"><span>Receita Líquida:</span> <strong>R$ 218.380,15</strong></li>
+                                    <li class="flex justify-between border-b border-blue-100 pb-1"><span>Custo:</span> <strong>R$ 139.731,92</strong></li>
+                                    <li class="flex justify-between border-b border-blue-100 pb-1 text-green-600 font-bold"><span>Resultado Final:</span> <span>POSITIVO</span></li>
+                                    <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>36%</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cetelem -->
+                    <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
+                        <div class="bg-gray-100 p-4 border-b font-bold text-lg flex justify-between items-center text-gray-800">
+                            CETELEM
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                                <p class="text-xs text-red-800 uppercase font-bold mb-1">Realizado</p>
+                                <ul class="text-sm space-y-1 text-gray-700">
+                                    <li class="flex justify-between border-b border-red-100 pb-1"><span>Custo:</span> <strong>67.150,89</strong></li>
+                                    <li class="flex justify-between pb-1 text-red-600 font-bold"><span>Resultado Final:</span> <span>NEGATIVO</span></li>
+                                </ul>
+                                <div class="mt-3 text-xs bg-red-100 text-red-800 p-2 rounded"><strong>Prejuízos processuais:</strong> -R$ 3.207,71</div>
+                                <p class="text-xs text-red-600 mt-2"><strong>Metas clientes:</strong> Encerramento - não batida.</p>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 border-dashed">
+                                <p class="text-xs text-gray-800 uppercase font-bold mb-2"><i class="fa-solid fa-arrow-trend-up"></i> PROJEÇÃO</p>
+                                <ul class="text-sm space-y-1 text-gray-700">
+                                    <li class="flex justify-between border-b border-gray-200 pb-1"><span>Receita Bruta:</span> <strong>R$ 33.376,25</strong></li>
+                                    <li class="flex justify-between border-b border-gray-200 pb-1"><span>Receita Líquida:</span> <strong>R$ 28.369,81</strong></li>
+                                    <li class="flex justify-between border-b border-gray-200 pb-1"><span>Custo:</span> <strong>- 67.150,89</strong></li>
+                                    <li class="flex justify-between pb-1 text-red-600 font-bold"><span>Resultado Final:</span> <span>NEGATIVO</span></li>
+                                </ul>
+                                <div class="mt-3 text-xs text-gray-600 bg-white p-3 border rounded shadow-sm">
+                                    <strong>OBS:</strong> Faturamos no Cetelem em dois momentos: Entradas e Saídas.<br><br>
+                                    Tendo em vista que não estávamos recebendo entradas, só faturamos o encerramento. Sendo assim, o valor tende a aumentar diante do recebimento de 120 processos novos mês.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- iFOOD -->
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100 max-w-4xl mx-auto">
+                    <div class="bg-red-600 text-white p-4 border-b font-bold text-lg flex justify-between items-center">
+                        iFOOD
+                    </div>
+                    <div class="p-6 grid md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                            <p class="text-xs text-red-800 uppercase font-bold mb-1">Realizado</p>
+                            <ul class="text-sm space-y-1 text-gray-700">
+                                <li class="flex justify-between border-b border-red-100 pb-1"><span>Custo:</span> <strong>- 7.575,18</strong></li>
+                                <li class="flex justify-between pb-1 text-red-600 font-bold"><span>Resultado Final:</span> <span>NEGATIVO</span></li>
+                            </ul>
+                            <div class="mt-3 text-xs text-gray-600">
+                                <p><strong>Prejuízos processuais:</strong> Não se aplica</p>
+                                <p><strong>Metas clientes:</strong> Não se aplica</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 border-dashed">
+                            <p class="text-xs text-blue-800 uppercase font-bold mb-2"><i class="fa-solid fa-arrow-trend-up"></i> PROJEÇÃO</p>
+                            <ul class="text-sm space-y-1 text-gray-700">
+                                <li class="flex justify-between border-b border-blue-100 pb-1"><span>Receita Bruta:</span> <strong>R$ 14.175,00</strong></li>
+                                <li class="flex justify-between border-b border-blue-100 pb-1"><span>Receita Líquida:</span> <strong>R$ 12.048,75</strong></li>
+                                <li class="flex justify-between border-b border-blue-100 pb-1"><span>Custo:</span> <strong>- 7.575,18</strong></li>
+                                <li class="flex justify-between border-b border-blue-100 pb-1 text-green-600 font-bold"><span>Resultado Final:</span> <span>POSITIVO</span></li>
+                                <li class="flex justify-between pb-1"><span>Margem de lucro:</span> <strong>37,13%</strong></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="md:col-span-2 text-sm text-gray-700 bg-gray-50 p-4 rounded-lg border">
+                            <p class="mb-2"><strong>OBS:</strong> Faturamos no iFood em 3 momentos: Contestação, Sentença e Encerramento.</p>
+                            <p class="mb-2">Diante da nova base na fase inicial, não foi possível realizar o faturamento nas fases de sentença e encerramento. Ademais, em fevereiro, a equipe contava com apenas um advogado, o que também inviabilizou o adiantamento das defesas.</p>
+                            <p><strong>Como estratégia</strong>, foi realizada a ampliação da equipe, com a inclusão de um advogado e um estagiário. Com isso, será possível adiantar as defesas e, consequentemente, incrementar o faturamento.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-100 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-gray-400 text-xs">
+            <p>&copy; 2026 - Relatório Consolidado de Coordenações</p>
+            <p class="mt-2 md:mt-0 font-bold">DOCUMENTO INTERNO E CONFIDENCIAL</p>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Esconde todas as seções
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostra a seção desejada
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Atualiza os estilos das abas de navegação
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            const activeBtn = document.getElementById('btn-' + sectionId);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+                
+                // Rola a navegação horizontalmente para garantir que o botão clicado esteja visível no mobile
+                activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+
+            // Rola suavemente para o topo ao trocar de aba (opcional, ajustado para não ir tão alto)
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
